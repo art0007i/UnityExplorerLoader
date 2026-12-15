@@ -1,18 +1,19 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <Authors>art0007i</Authors>
     <RepositoryUrl>https://github.com/art0007i/UnityExplorerLoader</RepositoryUrl>
     <TargetFramework>netstandard2.1</TargetFramework>
     <LangVersion>latest</LangVersion>
     
     <CopyToMods>true</CopyToMods>
+    <CVRPATH>/home/arti/.local/share/Steam/steamapps/common/ChilloutVR/</CVRPATH>
     <ManagedLibsPath>$(CVRPATH)/ChilloutVR_Data/Managed/</ManagedLibsPath>
   </PropertyGroup>
   
   <ItemGroup>
-    <!-- Taken straight from https://github.com/yukieiji/UnityExplorer/releases/download/v4.12.7/UnityExplorer.MelonLoader.Mono.zip -->
+    <!-- Dll files from NotAKid in the CVRMG discord: https://discord.com/channels/1001388809184870441/1001388951099150336/1571709974168731688 -->
     <EmbeddedResource Include="Resources\UniverseLib.Mono.dll">
       <LogicalName>UniverseLib.Mono.dll</LogicalName>
     </EmbeddedResource>

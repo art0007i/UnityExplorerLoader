@@ -1,3 +1,4 @@
+using System;
 using MelonLoader;
 using System.IO;
 using System.Reflection;
@@ -19,7 +20,10 @@ using UnityEngine;
 namespace UnityExplorerLoader;
 
 public class UnityExplorerLoader : MelonMod {
+    [Obsolete("uses OnApplicationStart, which is obsolete, but it has to")]
+#pragma warning disable CS0809 // Obsolete member overrides non-obsolete member
     public override void OnUpdate()
+#pragma warning restore CS0809 // Obsolete member overrides non-obsolete member
     {
         if (Input.GetKeyDown(KeyCode.F8))
         {
@@ -29,9 +33,7 @@ public class UnityExplorerLoader : MelonMod {
             var melonAsm = MelonAssembly.LoadMelonAssembly(null, unityExplorer);
             foreach (var melon in melonAsm.LoadedMelons) {
                 melon.Register();
-#pragma warning disable CS0618 // Type or member is obsolete -- UnityExplorer still uses this obsolete method so we need to use it too
                 melon.OnApplicationStart();
-#pragma warning restore CS0618 // Type or member is obsolete
             }
         }
     }
@@ -40,7 +42,7 @@ public class UnityExplorerLoader : MelonMod {
         var ass = Assembly.GetExecutingAssembly();
         var stream = ass.GetManifestResourceStream(str);
         using var ms = new MemoryStream();
-        stream.CopyTo(ms);
+        stream!.CopyTo(ms);
         return Assembly.Load(ms.ToArray());
     }
 }
